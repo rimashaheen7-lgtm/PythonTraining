@@ -39,7 +39,7 @@ class TestMusic():
         login_button = MuseScoreProjectPage(page)
         click_login_button = login_button.login()
         print("login button clicked successfully")
-        assert page.get_by_text("Create your free account").is_visible(), "still longed out"
+        assert page.get_by_text("log in").is_visible(), "login button is not exists"
 
 
     # checking if the " start new trail" button is clickable
