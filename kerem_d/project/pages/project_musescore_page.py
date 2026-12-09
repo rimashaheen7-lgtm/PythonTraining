@@ -1,20 +1,23 @@
+from globals import sheet
+
+
 class MuseScoreProjectPage:
     def __init__(self, page):
         self.page = page
 
 
     # logo test
-    def header_title(self):
+    def click_logo(self):
         different_button = self.page.locator("[id='Tools']")
         different_button.click()
         title_musescore = self.page.locator("[href='https://musescore.com/']")
         title_musescore.click()
 
     # search block test
-    def search(self):
+    def search_writing(self):
         search_block = self.page.locator("[class='smrx_ hPxmF lGdNP']")
         search_block.click()
-        search_block.fill("idea 22")
+        search_block.fill(sheet)
         on_search = self.page.get_by_role("button", name="Search")
         on_search.click()
 
