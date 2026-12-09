@@ -10,7 +10,7 @@ class TestMusic():
         page = setup_playwright
         page.goto(URL)
         home_page = MuseScoreProjectPage(page)
-        home_page_logo = home_page.header_title()
+        home_page_logo = home_page.click_logo()
         assert home_page_logo == home_page_logo,"logo not as expected"
 
 
@@ -19,7 +19,7 @@ class TestMusic():
         page = setup_playwright
         page.goto(URL)
         search_sheet = MuseScoreProjectPage(page)
-        search_for_sheet = search_sheet.search()
+        search_for_sheet = search_sheet.search_writing()
         assert search_for_sheet is None, "Search results were not found"
 
 
@@ -49,6 +49,7 @@ class TestMusic():
         free_trial = MuseScoreProjectPage(page)
         free_trial.free_trial()
         assert page.get_by_role("link"),"link is not clickable"
+
 
 
 
